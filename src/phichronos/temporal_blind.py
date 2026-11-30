@@ -9,7 +9,7 @@ import sqlite3
 from pathlib import Path
 
 from .prediction_observatory import (
-    _digest, _hash, _ids, _keys, _manifest, evaluate, register, seal,
+    _digest, _hash, _keys, _manifest, evaluate, register, seal,
 )
 
 STAGES = ("manifest", "forecast", "reveal")
@@ -177,6 +177,11 @@ def main(argv=None):
     w.add_argument("payload")
     w.add_argument("output")
     w.add_argument("--forecast-pin")
+    x = sub.add_parser("export")
+    x.add_argument("db")
+    x.add_argument("public")
+    x.add_argument("stage", choices=STAGES)
+    x.add_argument("output")
     a = sub.add_parser("audit")
     for field in ("public", "forecast", "reveal", "manifest_receipt",
                   "forecast_receipt", "reveal_receipt", "forecast_pin"):
@@ -199,6 +204,16 @@ def main(argv=None):
             entry = witness.append(args.stage, read_json(args.public),
                                    read_json(args.payload), args.forecast_pin)
             write_new(args.output, entry)
+        finally:
+            witness.close()
+    elif args.cmd == "export":
+        witness = Witness(args.db)
+        try:
+            entries = witness.receipts(read_json(args.public))
+            index = STAGES.index(args.stage)
+            if index >= len(entries):
+                raise ValueError("stage not yet committed")
+            write_new(args.output, entries[index])
         finally:
             witness.close()
     else:
