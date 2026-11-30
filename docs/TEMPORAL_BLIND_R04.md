@@ -20,7 +20,7 @@ Set PYTHONPATH=src (PowerShell: $env:PYTHONPATH="src"). Run each command as the 
 
 DIGEST means the 64-hex-character forecast receipt digest retained in step 4, not the R0.3 forecast receipt field. Keep all trial records and failures. The keeper generates independent fair random bits (not fixed balanced counts). Outcomes already exist at sealing, so this is a hidden-information trial, not prediction of future-generated random events.
 
-The witness uses transactional stage inserts and rejects duplicates, reordering, wrong pins and invalid reveals. It stores the payloads after each authorized stage. An audit binds all three receipts to the same manifest and the independently supplied forecast pin. If receipt export fails after commit, retrieve existing receipts through Witness.receipts(public) in the Python API; do not create another session to conceal the failure.
+The witness uses transactional stage inserts and rejects duplicates, reordering, wrong pins and invalid reveals. It stores the payloads after each authorized stage. An audit binds all three receipts to the same manifest and the independently supplied forecast pin. If receipt export fails after commit, retrieve the existing receipt with python -m phichronos.temporal_blind export witness.db public.json forecast recovered.json (substitute the committed stage), or through Witness.receipts(public) in the Python API; do not create another session to conceal the failure.
 
 ## Boundaries
 
