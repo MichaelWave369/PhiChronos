@@ -154,3 +154,17 @@ class FirstContactTests(unittest.TestCase):
         self.records["a"] = None
         with self.assertRaises(ValueError):
             self.report()
+
+    def test_rehearsal_end_to_end(self):
+        from phichronos.first_contact_rehearsal import rehearse
+        from phichronos.temporal_blind import read_json
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "new"
+            r = rehearse(root)
+            self.assertEqual(r["counts"]["completed"], 3)
+            self.assertEqual(r["empirical_release"], "HELD")
+            self.assertEqual(read_json(root / "anchors.json")["custody"],
+                             "same_process_fixture_not_external")
+            self.assertEqual(len(list(root.glob("*.pem"))), 0)
+            with self.assertRaises(FileExistsError):
+                rehearse(root)
