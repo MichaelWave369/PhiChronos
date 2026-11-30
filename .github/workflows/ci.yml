@@ -14,7 +14,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run standard-library tests
+      - name: Require OpenSSL for Ed25519 Beacon tests
+        run: openssl version
+      - name: Run Python tests (including Beacon OpenSSL integration)
         env:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -v
