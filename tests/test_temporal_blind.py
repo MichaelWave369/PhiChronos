@@ -1,4 +1,6 @@
 import copy
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -117,3 +119,32 @@ class TemporalBlindTests(unittest.TestCase):
         path.write_text('{"a":NaN}', encoding="utf-8")
         with self.assertRaises(ValueError):
             read_json(path)
+
+    def test_separate_cli_processes_and_export_recovery(self):
+        root = Path(self.tmp.name)
+        def run(*args, ok=True):
+            result = subprocess.run(
+                [sys.executable, "-m", "phichronos.temporal_blind", *map(str, args)],
+                capture_output=True, text=True)
+            self.assertEqual(result.returncode == 0, ok, result.stderr)
+            return result.stdout
+        public, private = root / "public.json", root / "private.json"
+        probs, frozen = root / "probabilities.json", root / "forecast.json"
+        db = root / "cli.sqlite"
+        m, f, r = (root / (stage + ".json") for stage in ("m", "f", "r"))
+        run("keeper", 9, public, private)
+        write_new(probs, {i: .5 for i in read_json(public)["event_ids"]})
+        run("witness", db, "manifest", public, public, m)
+        run("predict", public, probs, frozen)
+        write_new(f, {"occupied": True})
+        run("witness", db, "forecast", public, frozen, f, ok=False)
+        recovered = root / "recovered.json"
+        run("export", db, public, "forecast", recovered)
+        pin = read_json(recovered)["digest"]
+        run("witness", db, "reveal", public, private, r, "--forecast-pin", pin)
+        result = run("audit", public, frozen, private, m, recovered, r, pin)
+        import json
+        report = json.loads(result)
+        self.assertEqual(report["brier"], .25)
+        self.assertTrue(report["forecast_pin_matches"])
+        self.assertFalse(report["blindness_verified"])
