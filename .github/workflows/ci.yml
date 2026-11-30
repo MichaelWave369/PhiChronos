@@ -37,3 +37,34 @@ jobs:
         run: npm run test
       - name: Build dashboard
         run: npm run build
+
+  convergence-native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: MichaelWave369/PhiGenesis
+          ref: e5996fd680ad39f051f31659a20f8d546f1c0991
+          path: dependencies/genesis
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MichaelWave369/PhiMemory9
+          ref: d6e5ab1bead458d9af37636d2e81782bf4314276
+          path: dependencies/memory
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned native control dependency
+        run: python -m pip install numpy==2.2.6
+      - name: Verify upstream revisions
+        run: |
+          test "$(git -C dependencies/genesis rev-parse HEAD)" = e5996fd680ad39f051f31659a20f8d546f1c0991
+          test "$(git -C dependencies/memory rev-parse HEAD)" = d6e5ab1bead458d9af37636d2e81782bf4314276
+      - name: Run native convergence tests (no skips)
+        env:
+          PYTHONPATH: src:tests:dependencies/memory/src
+          PHIGENESIS_ROOT: dependencies/genesis
+        run: python tests/convergence_native/native_convergence.py -v
