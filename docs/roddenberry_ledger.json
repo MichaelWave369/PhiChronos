@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "reference_window": {
+    "start": "1970-01-01",
+    "end": "1979-12-31",
+    "basis": "Conservative full decade of reported involvement; exact first participation unknown."
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "kind": "archive_catalog",
+      "url": "https://oac.cdlib.org/findaid/ark%3A%2F13030%2Ftf5z09n9vr",
+      "locator": "UCLA collection PASC 62",
+      "group": "ucla",
+      "limit": "Finding aid locates materials; not inspection of individual originals."
+    },
+    {
+      "id": "S02",
+      "kind": "published_account",
+      "url": "https://sites.libsyn.com/112755/1-05-the-star-trek-format-march-11-1964",
+      "locator": "The Trek Files, episode 1-05, 2018",
+      "group": "roddenberry_archive",
+      "limit": "Episode describes dated first draft; original document not independently authenticated here."
+    },
+    {
+      "id": "S03",
+      "kind": "published_account",
+      "url": "https://www.smithsonianmag.com/arts-culture/oral-history-star-trek-180958779/",
+      "locator": "July 24, 1964 memo; Jefferies and Roddenberry interviews",
+      "group": "smithsonian_oral_history",
+      "limit": "Published transcription and recollections, not original memo inspection."
+    },
+    {
+      "id": "S04",
+      "kind": "participant_account",
+      "url": "https://whitecrowbooks.com/book/the_only_planet_of_choice_essential_briefings_from_deep_space/",
+      "locator": "Publisher author biography and summary",
+      "group": "nine_publications",
+      "limit": "Participant-linked promotional account; no independent authentication of alleged communications."
+    },
+    {
+      "id": "S05",
+      "kind": "participant_account",
+      "url": "https://whitecrowbooks.com/book/the_nine_briefing_from_deep_space/",
+      "locator": "Publisher summary, 1970s involvement",
+      "group": "nine_publications",
+      "limit": "Related accounts; not independent corroboration of paranormal claims or exact dates."
+    },
+    {
+      "id": "S06",
+      "kind": "primary_record",
+      "url": "https://history.state.gov/historicaldocuments/frus1969-76ve03/d133",
+      "locator": "FRUS document 133, September 3 memorandum and September 7 attachment; Ford Library Box 34",
+      "group": "ford_memo",
+      "limit": "Published official transcription; multiple naming motivations are recorded."
+    },
+    {
+      "id": "S07",
+      "kind": "published_account",
+      "url": "https://www.nasa.gov/history/40-years-ago-space-shuttle-enterprise-rolls-to-the-pad/",
+      "locator": "September 17, 1976 public rollout",
+      "group": "nasa_history",
+      "limit": "Retrospective agency history; not proof of exclusive causation."
+    }
+  ],
+  "claims": [
+    {
+      "id": "R01",
+      "claim": "The original series format is dated March 11, 1964.",
+      "start": "1964-03-11",
+      "end": "1964-03-11",
+      "status": "reported",
+      "sources": [
+        "S02"
+      ],
+      "limit": "Original manuscript inspection pending."
+    },
+    {
+      "id": "R02",
+      "claim": "A dated memo describes an onboard information-retrieval computer.",
+      "start": "1964-07-24",
+      "end": "1964-07-24",
+      "status": "reported",
+      "sources": [
+        "S03"
+      ],
+      "limit": "Conceptual specification, not a working computer or a claim of future access."
+    },
+    {
+      "id": "R03",
+      "claim": "Jefferies described using contemporary aerospace designs and science fiction as design references.",
+      "start": null,
+      "end": null,
+      "status": "reported",
+      "sources": [
+        "S03"
+      ],
+      "limit": "Retrospective recollection; exact dates of individual design decisions unresolved."
+    },
+    {
+      "id": "R04",
+      "claim": "Publisher accounts report Roddenberry's involvement in the Nine group in the 1970s.",
+      "start": "1970-01-01",
+      "end": "1979-12-31",
+      "status": "reported",
+      "sources": [
+        "S04",
+        "S05"
+      ],
+      "limit": "No exact first participation date or original session record authenticated."
+    },
+    {
+      "id": "R05",
+      "claim": "A reported screenplay commission amounted to $25,000.",
+      "start": null,
+      "end": null,
+      "status": "unverified",
+      "sources": [],
+      "limit": "Locate biography page, contract or payment evidence before upgrading."
+    },
+    {
+      "id": "R06",
+      "claim": "A September 3, 1976 White House memorandum recommends Enterprise and identifies fan letters among the reasons.",
+      "start": "1976-09-03",
+      "end": "1976-09-03",
+      "status": "documented",
+      "sources": [
+        "S06"
+      ],
+      "limit": "Government record documents recommendation and approval, not exclusive causation."
+    },
+    {
+      "id": "R07",
+      "claim": "Future travelers supplied the original Star Trek designs.",
+      "start": null,
+      "end": null,
+      "status": "hypothesis",
+      "sources": [],
+      "limit": "No authenticated supporting evidence; ordinary explanations remain viable."
+    },
+    {
+      "id": "R08",
+      "claim": "NASA publicly rolled out the shuttle Enterprise on September 17, 1976.",
+      "start": "1976-09-17",
+      "end": "1976-09-17",
+      "status": "reported",
+      "sources": [
+        "S07"
+      ],
+      "limit": "Retrospective NASA account; ordinary forward causation."
+    },
+    {
+      "id": "R09",
+      "claim": "UCLA holds the Gene Roddenberry television series collection PASC 62.",
+      "start": null,
+      "end": null,
+      "status": "reported",
+      "sources": [
+        "S01"
+      ],
+      "limit": "Archive catalog is verified as a locator, not evidence for contents not yet inspected."
+    }
+  ]
+}
