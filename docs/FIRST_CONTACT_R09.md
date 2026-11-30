@@ -89,3 +89,17 @@ consent, completeness across undisclosed registries or independent custody.
 No user or collaborator has been enrolled; no live experiment or external
 provider is contacted. Synthetic tests use temporary keys and known pulse
 values. No private key, real trial or user database is committed.
+
+## One-command synthetic rehearsal
+
+    PYTHONPATH=src python -m phichronos.first_contact_rehearsal ./new-first-contact-fixture
+
+On PowerShell set $env:PYTHONPATH="src" first. The new directory must not exist.
+The rehearsal creates three 36-event fixtures using known pulse values, temporary
+keys, alternating fixed forecasts and complete signed packets. It writes public
+keys, family, schedule, signed schedule, records, pins, anchors and report.
+The anchors explicitly identify same-process fixture custody; they are not
+external time evidence. The report remains HELD. Private keys are disposable
+and are not retained in the output directory. A partial directory after failure
+must be preserved as a failed rehearsal, not overwritten. Do not publish a
+fixture's conditional scores as empirical results.
